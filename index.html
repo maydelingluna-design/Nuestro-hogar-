@@ -4,117 +4,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuestro Hogar ❤️</title>
-
 <style>
-body{
-margin:0;
-font-family:Arial;
-background:#0b2a12;
-color:white;
-padding:20px;
-}
-
-.box{
-background:#184422;
-padding:25px;
-border-radius:20px;
-margin-bottom:20px;
-}
-
-button{
-width:100%;
-padding:18px;
-font-size:22px;
-border:none;
-border-radius:15px;
-background:#35b14f;
-color:white;
-margin-top:12px;
-}
-
-#game{
-display:none;
-}
+body{margin:0;font-family:Arial;background:#071f0d;color:white}
+.app{padding:18px;max-width:480px;margin:auto}
+.card{background:#17451f;border-radius:22px;padding:20px;margin:14px 0}
+h1{font-size:34px}
+button{width:100%;padding:18px;margin:8px 0;border:0;border-radius:18px;background:#35a852;color:white;font-size:20px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scene{font-size:60px;text-align:center;background:#0f3517;border-radius:22px;padding:25px}
+.small{opacity:.9}
+#game{display:none}
 </style>
 </head>
 <body>
+<div class="app">
 
-<div id="menu">
-<div class="box">
+<div id="menu" class="card">
 <h1>🏡 Nuestro Hogar ❤️</h1>
-<p>Construyan su vida juntos en Nicaragua</p>
-<button onclick="startGame()">▶️ Empezar Juego</button>
-</div>
+<p>Una historia de amor, supervivencia y construcción en Nicaragua.</p>
+<button onclick="start()">▶️ Empezar Juego</button>
 </div>
 
 <div id="game">
-
-<div class="box">
+<div class="card">
 <h1>Nuestro Hogar ❤️</h1>
-<p id="dia">Día 1</p>
-<p id="stats">💰300 | ❤️50 | 🪵10 | 🪨5</p>
-<p id="house">🏠 Casa nivel 0</p>
+<p id="mission">🎯 Misión: recolecta materiales para construir.</p>
 </div>
 
-<button onclick="play('recolectar')">🌲 Recolectar</button>
-<button onclick="play('trabajar')">💼 Trabajar</button>
-<button onclick="play('cita')">❤️ Cita</button>
-<button onclick="play('construir')">🔨 Construir</button>
+<div class="scene" id="scene">👩‍❤️‍👨 🌳 ⛺</div>
 
-<div class="box">
+<div class="card">
+<p id="stats"></p>
 <p id="msg">Llegaron al terreno vacío.</p>
+</div>
+
+<div class="grid">
+<button onclick="action('recolectar')">🌲 Recolectar</button>
+<button onclick="action('trabajar')">💼 Trabajar</button>
+<button onclick="action('cita')">❤️ Cita</button>
+<button onclick="action('construir')">🔨 Construir</button>
+<button onclick="action('carro')">🚗 Carro</button>
+<button onclick="action('familia')">👶 Familia</button>
+</div>
+
+<button onclick="resetGame()" style="background:#8b2f2f">🔄 Reiniciar</button>
 </div>
 
 </div>
 
 <script>
-let dia=1,dinero=300,amor=50,madera=10,piedra=5,casa=0;
+let g=JSON.parse(localStorage.getItem("hogar"))||{
+day:1,money:300,love:50,wood:10,stone:5,house:0,car:false,family:false
+};
 
-function startGame(){
+function save(){localStorage.setItem("hogar",JSON.stringify(g));}
+
+function start(){
 document.getElementById("menu").style.display="none";
 document.getElementById("game").style.display="block";
+draw();
 }
 
 function draw(){
-diaTxt.innerText="Día "+dia;
-stats.innerText="💰"+dinero+" | ❤️"+amor+" | 🪵"+madera+" | 🪨"+piedra;
-house.innerText="🏠 Casa nivel "+casa;
+stats.innerHTML=
+"📅 Día "+g.day+"<br>"+
+"💰 Dinero: "+g.money+" | ❤️ Amor: "+g.love+"<br>"+
+"🪵 Madera: "+g.wood+" | 🪨 Piedra: "+g.stone+"<br>"+
+"🏠 Casa nivel: "+g.house+"<br>"+
+"🚗 Carro: "+(g.car?"Sí":"No")+" | 👶 Familia: "+(g.family?"Sí":"No");
+
+if(g.house==0) scene.innerText="👩‍❤️‍👨 🌳 ⛺";
+if(g.house==1) scene.innerText="👩‍❤️‍👨 🛖 🌳";
+if(g.house==2) scene.innerText="👩‍❤️‍👨 🏠 🌽";
+if(g.house>=3) scene.innerText="👨‍👩‍👧 🏡 🚗 🌴";
+
+if(g.house<2) mission.innerText="🎯 Misión: construye tu primera casita.";
+else if(!g.car) mission.innerText="🎯 Misión: compra un carro para trabajar más.";
+else if(!g.family) mission.innerText="🎯 Misión: sube amor a 100 y forma familia.";
+else mission.innerText="🎉 Misión completa: tienen hogar, carro y familia.";
+
+save();
 }
 
-function play(tipo){
-dia++;
+function action(t){
+g.day++;
 
-if(tipo=="recolectar"){
-madera+=5;
-piedra+=3;
-msg.innerText="Recolectaron materiales.";
+if(t=="recolectar"){
+g.wood+=8; g.stone+=4;
+msg.innerText="Recolectaron madera y piedra.";
 }
 
-if(tipo=="trabajar"){
-dinero+=120;
-msg.innerText="Trabajaron hoy.";
+if(t=="trabajar"){
+g.money+=150;
+msg.innerText="Trabajaron y ganaron dinero.";
 }
 
-if(tipo=="cita"){
-dinero-=50;
-amor+=12;
-msg.innerText="Tuvieron una cita romántica.";
+if(t=="cita"){
+if(g.money>=50){g.money-=50;g.love=Math.min(100,g.love+12);msg.innerText="Tuvieron una cita romántica.";}
+else msg.innerText="No alcanza dinero para la cita.";
 }
 
-if(tipo=="construir"){
-if(madera>=10 && piedra>=5){
-madera-=10;
-piedra-=5;
-casa++;
-msg.innerText="La casa mejoró.";
-}else{
-msg.innerText="Faltan materiales.";
+if(t=="construir"){
+if(g.wood>=10&&g.stone>=5){g.wood-=10;g.stone-=5;g.house++;g.love+=5;msg.innerText="La casa subió de nivel.";}
+else msg.innerText="Faltan materiales.";
 }
+
+if(t=="carro"){
+if(g.car) msg.innerText="Ya tienen carro.";
+else if(g.money>=800){g.money-=800;g.car=true;msg.innerText="Compraron un carro familiar.";}
+else msg.innerText="Necesitan 800 de dinero.";
+}
+
+if(t=="familia"){
+if(g.family) msg.innerText="Ya desbloquearon familia.";
+else if(g.love>=100&&g.house>=3){g.family=true;msg.innerText="Desbloquearon el futuro familiar 👶❤️";}
+else msg.innerText="Necesitan amor 100 y casa nivel 3.";
 }
 
 draw();
 }
-</script>
 
+function resetGame(){
+localStorage.removeItem("hogar");
+location.reload();
+}
+</script>
 </body>
 </html>
