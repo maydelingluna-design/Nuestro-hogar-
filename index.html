@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Hogar</title>
+<style>
+body{margin:0;font-family:Arial;background:#102214;color:#fff}
+.wrap{max-width:430px;margin:auto;padding:16px}
+.card{background:#1f3d24;padding:16px;border-radius:18px;margin:10px 0}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:#2f7a3f;color:#fff;font-weight:bold;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card"><h1>Nuestro Hogar ❤️</h1><p>Construyan su vida juntos en Nicaragua</p></div>
+<div class="card" id="stats"></div>
+<div class="grid">
+<button onclick="gather()">🌲 Recolectar</button>
+<button onclick="build()">🔨 Construir</button>
+<button onclick="work()">💼 Trabajar</button>
+<button onclick="dateNight()">❤️ Cita</button>
+</div>
+<div class="card" id="msg"></div>
+</div>
+<script>
+let g={day:1,money:300,wood:10,stone:5,love:50,house:0,msg:"Llegaron al terreno vacío."};
+function draw(){stats.innerHTML=`Día ${g.day}<br>🪙 ${g.money} | ❤️ ${g.love}<br>🪵 ${g.wood} | 🪨 ${g.stone}<br>🏠 Casa nivel ${g.house}`;msg.innerHTML=g.msg;}
+function gather(){g.wood+=8;g.stone+=4;g.day++;g.msg="Recolectaron materiales.";draw();}
+function build(){if(g.wood>=12&&g.stone>=6){g.wood-=12;g.stone-=6;g.house++;g.love+=5;g.msg="Construyeron parte de la casa.";}else{g.msg="Faltan materiales.";};draw();}
+function work(){g.money+=120;g.day++;g.msg="Trabajaron todo el día.";draw();}
+function dateNight(){if(g.money>=80){g.money-=80;g.love+=12;g.day++;g.msg="Tuvieron una cita romántica.";}else{g.msg="No alcanza el dinero.";};draw();}
+draw();
+</script>
+</body></html>
