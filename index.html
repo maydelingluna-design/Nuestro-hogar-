@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Hogar ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f2d16;
+color:white;
+padding:20px;
+}
+.card{
+background:#1e4a27;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+}
+button{
+width:100%;
+padding:18px;
+margin-top:10px;
+border:none;
+border-radius:14px;
+font-size:18px;
+background:#34a853;
+color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>Nuestro Hogar ❤️</h1>
+<p>Construyan su vida juntos en Nicaragua</p>
+</div>
+
+<div class="card">
+<h2 id="dia">Día 1</h2>
+<p id="stats">💰300 | ❤️50 | 🪵10 | 🪨5</p>
+<p id="house">🏠 Casa nivel 0</p>
+</div>
+
+<button onclick="jugar('recolectar')">🌲 Recolectar</button>
+<button onclick="jugar('trabajar')">💼 Trabajar</button>
+<button onclick="jugar('cita')">❤️ Cita</button>
+<button onclick="jugar('construir')">🔨 Construir</button>
+
+<div class="card">
+<p id="mensaje">Llegaron al terreno vacío.</p>
+</div>
+
+<script>
+let dia=1;
+let dinero=300;
+let amor=50;
+let madera=10;
+let piedra=5;
+let casa=0;
+
+function actualizar(){
+document.getElementById("dia").innerText="Día "+dia;
+document.getElementById("stats").innerText=
+"💰"+dinero+" | ❤️"+amor+" | 🪵"+madera+" | 🪨"+piedra;
+document.getElementById("house").innerText=
+"🏠 Casa nivel "+casa;
+}
+
+function jugar(tipo){
+dia++;
+
+if(tipo=="recolectar"){
+madera+=5;
+piedra+=3;
+mensaje.innerText="Recolectaron materiales.";
+}
+
+if(tipo=="trabajar"){
+dinero+=120;
+mensaje.innerText="Trabajaron duro hoy.";
+}
+
+if(tipo=="cita"){
+amor+=10;
+dinero-=50;
+mensaje.innerText="Tuvieron una cita romántica.";
+}
+
+if(tipo=="construir"){
+if(madera>=10 && piedra>=5){
+madera-=10;
+piedra-=5;
+casa++;
+mensaje.innerText="La casa subió de nivel.";
+}else{
+mensaje.innerText="Faltan materiales.";
+}
+}
+
+actualizar();
+}
+</script>
+
+</body>
+</html>
